@@ -1,3 +1,4 @@
+import { MAX_SENTENCE_LENGTH } from "@common/api";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AnalysisContent from "./AnalysisContent";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${decoded} — Kaitai 解体`,
+    title: `${decoded.slice(0, MAX_SENTENCE_LENGTH)} — Kaitai 解体`,
   };
 }
 

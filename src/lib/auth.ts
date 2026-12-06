@@ -18,10 +18,14 @@ function inviteCodeFromBody(body: unknown): string | null {
     return null;
   }
   const { inviteCode } = body as Record<string, unknown>;
-  if (typeof inviteCode !== "string" || inviteCode.trim() === "") {
+  if (typeof inviteCode !== "string") {
     return null;
   }
-  return inviteCode.trim();
+  const trimmed = inviteCode.trim();
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(trimmed)) {
+    return null;
+  }
+  return trimmed;
 }
 
 if (process.env.NODE_ENV === "production") {

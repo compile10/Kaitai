@@ -11,6 +11,16 @@
 }
 
 :80 {
+	@image_upload path /api/analyze-image
+	request_body @image_upload {
+		max_size 21MB
+	}
+
+	@other_requests not path /api/analyze-image
+	request_body @other_requests {
+		max_size 64KB
+	}
+
 	reverse_proxy {
 		# Every running web container, re-resolved through Docker DNS.
 		dynamic a web 3000 {
